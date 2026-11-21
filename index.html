@@ -35,6 +35,14 @@ button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;background:var(
 button:hover,.btn:hover{transform:translateY(1px);box-shadow:0 3px 0 var(--accent-edge)}
 button:active,.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--accent-edge)}
 
+/* maintenance banner */
+#maint{position:relative;z-index:30;text-align:center;padding:14px 20px;background:#7a1510;color:#fff;font-weight:600;border-bottom:3px solid #ff5a4d;box-shadow:0 0 18px 4px rgba(255,64,48,.75),0 0 46px 10px rgba(255,64,48,.4);animation:maintglow 2.2s ease-in-out infinite}
+#maint[hidden]{display:none}
+#maint a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#maint a:hover{color:#ffd9d5}
+@keyframes maintglow{50%{box-shadow:0 0 28px 8px rgba(255,64,48,.95),0 0 70px 18px rgba(255,64,48,.55)}}
+@media (prefers-reduced-motion:reduce){#maint{animation:none}}
+
 /* top bar */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
@@ -131,6 +139,8 @@ footer nav a:hover{color:var(--text);text-decoration:underline}
 </style>
 </head>
 <body>
+
+<div id="maint" role="alert" hidden>TerraxSMP is currently experiencing maintenance, we will be announcing when the server isn't in maintenance anymore at our <a href="https://discord.gg/yK6DUpNHT4" target="_blank" rel="noopener">Discord</a>.</div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -338,6 +348,31 @@ RANKS.forEach(r => {
   m.setAttribute("aria-label", "Buy the " + r.name + " rank monthly");
   rankGrid.appendChild(el);
 });
+
+/* ---- Maintenance banner: shows when the server is offline ---- */
+const FORCE_MAINTENANCE = false;   // set to true to show the banner by hand
+const STATUS_API = "https://api.mcsrvstat.us/3/";
+const BACKEND_ADDRESS = "Terraxx-backend.exaroton.me:22612";   // the real server behind the proxy (not shown to visitors)
+const MAINT_WORDS = /maint|offline/i;   // also shown if the server MOTD contains one of these
+const maint = document.getElementById("maint");
+async function checkStatus() {
+  let down;
+  if (FORCE_MAINTENANCE || /[?&]maintenance\b/.test(location.search)) down = true;   // ?maintenance previews the banner
+  else {
+    try {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(STATUS_API + BACKEND_ADDRESS, { signal: ctl.signal, cache: "no-store" });
+      clearTimeout(t);
+      if (!r.ok) return;
+      const d = await r.json();
+      const motd = ((d.motd && d.motd.clean) || []).join(" ");
+      down = d.online === false || MAINT_WORDS.test(motd);
+    } catch (e) { return; }   // status service unreachable: keep whatever is shown now
+  }
+  maint.hidden = !down;
+}
+checkStatus();
+setInterval(checkStatus, 60000);
 
 const toast = document.getElementById("toast");
 document.getElementById("copy").addEventListener("click", async () => {
