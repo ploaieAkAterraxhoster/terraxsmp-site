@@ -92,10 +92,12 @@ textarea{min-height:90px;resize:vertical}
 
   <form id="f" novalidate>
     <h2>Your details</h2>
+    <label for="ed">Minecraft edition</label>
+    <select id="ed"><option>Java</option><option>Bedrock</option></select>
     <div class="two">
       <div>
-        <label for="mc">Minecraft Java username</label>
-        <input type="text" id="mc" maxlength="16" autocomplete="off" required>
+        <label for="mc">Minecraft username</label>
+        <input type="text" id="mc" maxlength="20" autocomplete="off" required>
       </div>
       <div>
         <label for="dc">Your Discord username</label>
@@ -225,7 +227,9 @@ $("f").addEventListener("submit", async e => {
   e.preventDefault();
   if ($("website").value) return; // bot
   const mc = $("mc").value.trim(), dc = $("dc").value.trim(), list = chosen();
-  if (!/^[A-Za-z0-9_]{3,16}$/.test(mc)) return show("Enter a valid Minecraft username (3-16 letters, numbers or underscores).", true);
+  const ed = $("ed").value;
+  const nameOk = ed === "Bedrock" ? /^[A-Za-z0-9 _#.]{1,20}$/ : /^[A-Za-z0-9_]{3,16}$/;
+  if (!nameOk.test(mc)) return show(ed === "Bedrock" ? "Enter your Bedrock username exactly as it appears in game." : "Enter a valid Java username (3-16 letters, numbers or underscores).", true);
   if (!dc) return show("Enter your Discord username so staff can reach you.", true);
   if (!list.length) return show("Choose at least one item.", true);
   if (WEBHOOK_URL.indexOf("discord.com/api/webhooks/") === -1) return show("Ordering isn't set up yet. Please open a ticket on our Discord instead.", true);
@@ -240,7 +244,7 @@ $("f").addEventListener("submit", async e => {
       title: "New order",
       color: 8116367,
       fields: [
-        { name: "Minecraft", value: mc.slice(0, 16), inline: true },
+        { name: "Minecraft", value: mc.slice(0, 20) + " (" + ed + ")", inline: true },
         { name: "Discord", value: dc.slice(0, 40), inline: true },
         { name: "Payment", value: $("pay").value.slice(0, 40), inline: true },
         { name: "Items", value: list.map(x => x.n + " x " + x.it.name).join("\n").slice(0, 1000) },
