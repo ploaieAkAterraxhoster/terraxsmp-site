@@ -232,16 +232,19 @@ const ITEMS = [ // keep in sync with index.html (crates, shard packs and ranks)
   { name: "Santa's Sack (12,000 shards)", price: 40.00, g: "shards", color: "#c779ff", sub: "12,000 shards" },
   { name: "Plus Rank", price: 2.50, max: 1, g: "ranks", color: "#5555ff" },
   { name: "Plus Rank (monthly)", price: 1.00, max: 1, g: "ranks", color: "#5555ff", monthly: true },
-  { name: "VIP Rank", price: 5.00, max: 1, g: "ranks", color: "#55ff55" },
-  { name: "VIP Rank (monthly)", price: 2.00, max: 1, g: "ranks", color: "#55ff55", monthly: true },
+  { name: "Terrax Rank", price: 5.00, max: 1, g: "ranks", color: "#55ff55" },
+  { name: "Terrax Rank (monthly)", price: 2.00, max: 1, g: "ranks", color: "#55ff55", monthly: true },
   { name: "Premium Rank", price: 10.00, max: 1, g: "ranks", color: "#e6b800" },
   { name: "Premium Rank (monthly)", price: 4.00, max: 1, g: "ranks", color: "#e6b800", monthly: true },
-  { name: "VIP+ Rank", price: 15.00, max: 1, g: "ranks", color: "#33d6e6" },
-  { name: "VIP+ Rank (monthly)", price: 6.00, max: 1, g: "ranks", color: "#33d6e6", monthly: true },
-  { name: "Titan Rank", price: 25.00, max: 1, g: "ranks", color: "#ff55ff" },
-  { name: "Titan Rank (monthly)", price: 10.00, max: 1, g: "ranks", color: "#ff55ff", monthly: true },
-  { name: "Mythic Rank", price: 40.00, max: 1, g: "ranks", color: "#ffaa00" },
-  { name: "Mythic Rank (monthly)", price: 16.00, max: 1, g: "ranks", color: "#ffaa00", monthly: true }
+  { name: "Terrax+ Rank", price: 15.00, max: 1, g: "ranks", color: "#33d6e6" },
+  { name: "Terrax+ Rank (monthly)", price: 6.00, max: 1, g: "ranks", color: "#33d6e6", monthly: true },
+  { name: "Immortal Rank", price: 25.00, max: 1, g: "ranks", color: "#ff55ff" },
+  { name: "Immortal Rank (monthly)", price: 10.00, max: 1, g: "ranks", color: "#ff55ff", monthly: true },
+  { name: "GOD Rank", price: 40.00, max: 1, g: "ranks", color: "#ffaa00" },
+  { name: "GOD Rank (monthly)", price: 16.00, max: 1, g: "ranks", color: "#ffaa00", monthly: true },
+  { name: "Santa Rank", price: 40.00, max: 1, g: "ranks", color: "#ff5555" },
+  { name: "Santa Rank (monthly)", price: 16.00, max: 1, g: "ranks", color: "#ff5555", monthly: true }
+  /* Media is not sold yet. To sell it, add its two lines here (same format) and set its price in index.html. */
 ];
 
 const $ = id => document.getElementById(id);
