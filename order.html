@@ -136,6 +136,11 @@ textarea{min-height:90px;resize:vertical}
 .terms{color:var(--muted);font-size:.9rem;margin:26px 0 0;max-width:62ch}
 #msg{margin-top:18px;padding:12px 14px;border-left:4px solid var(--green);background:#0a2146;border-radius:0 8px 8px 0;display:none}
 #msg.err{border-color:var(--red)}
+
+#alertbar{position:fixed;top:0;left:0;right:0;z-index:80;padding:16px 56px 16px 20px;background:#c62828;color:#fff;font-weight:700;text-align:center;border-bottom:4px solid #ff6b6b;box-shadow:0 8px 28px rgba(198,40,40,.55);animation:dropin .25s ease-out}
+#alertbar[hidden]{display:none}
+#alertbar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
+@keyframes dropin{from{transform:translateY(-100%)}to{transform:none}}
 .sheet{margin-bottom:130px}
 .summary{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(8,20,43,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .summary .in{max-width:900px;margin:0 auto}
@@ -146,6 +151,7 @@ textarea{min-height:90px;resize:vertical}
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div id="alertbar" role="alert" hidden></div>
 <div class="lights" id="lights" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main">
   <div class="bar">
@@ -298,6 +304,44 @@ try {
 } catch (_) {}
 update();
 
+
+/* ---- Troll / name checks ---- */
+const TROLL_MSG = "If you're here just to troll, You can click the X arrow next to our Site's name!";
+const DOT_MSG = 'Your "bedrock account" doesn\'t contain a Dot "." at the start of the name, review the name and try again';
+/* matched anywhere inside the name (after lowercasing, de-leeting and removing symbols) */
+const BAD_PARTS = ["nigg","nigr","niga","chink","fagg","retard","cunt","bitch","fuck","shit","whore","pussy","bastard","wanker","twat","tranny","beaner","wetback"];
+/* short or risky words: only matched as a whole word, e.g. "big_dick" but not "dickson" */
+const BAD_WORDS = ["dick","cock","spic","kike","gook","gooks","slut","ass","asshole","anus","dildo","piss","cum","tit","tits","boob","boobs","porn","sex","nig","nga","paki","coon","negro","rape","rapist","hitler","nazi","kkk"];
+const LEET = { "0":"o","1":"i","!":"i","|":"i","3":"e","4":"a","@":"a","5":"s","$":"s","7":"t","8":"b","9":"g","+":"t","(":"c" };
+const deleetStr = t => t.replace(/[0-9@$!|+()]/g, c => LEET[c] || c);
+/* every letter may be repeated, so "fuuuck" still matches "fuck" */
+const BAD_RE = BAD_PARTS.map(p => new RegExp(p.split("").map(c => c + "+").join("")));
+const squash = t => t.replace(/(.)\1+/g, "$1");
+function isTroll(raw) {
+  const t = String(raw).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  const flat = deleetStr(t).replace(/[^a-z]/g, "");
+  if (BAD_RE.some(re => re.test(flat))) return true;
+  const words = t.split(/[^a-z0-9@$!|+()]+/).filter(Boolean).map(deleetStr);
+  return words.some(w => BAD_WORDS.indexOf(w) > -1 || BAD_WORDS.indexOf(squash(w)) > -1);
+}
+const bar = $("alertbar");
+function alertTop(text) {
+  bar.innerHTML = "";
+  const sp = document.createElement("span"); sp.textContent = text;
+  const x = document.createElement("button"); x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", "Close message");
+  x.addEventListener("click", () => { bar.hidden = true; });
+  bar.append(sp, x); bar.hidden = false;
+  clearTimeout(alertTop.t); alertTop.t = setTimeout(() => { bar.hidden = true; }, 9000);
+}
+/* returns true when the names are fine; shows the red message when not */
+function checkNames() {
+  const mc = $("mc").value.trim(), dc = $("dc").value.trim(), ed = $("ed").value;
+  if ((mc && isTroll(mc)) || (dc && isTroll(dc))) { alertTop(TROLL_MSG); return false; }
+  if (ed === "Bedrock" && mc && mc.charAt(0) !== ".") { alertTop(DOT_MSG); return false; }
+  bar.hidden = true; return true;
+}
+["mc", "dc", "ed"].forEach(id => $(id).addEventListener("change", checkNames));
+
 function show(text, bad) { const m = $("msg"); m.textContent = text; m.className = bad ? "err" : ""; m.style.display = "block"; }
 
 $("f").addEventListener("submit", async e => {
@@ -305,6 +349,7 @@ $("f").addEventListener("submit", async e => {
   if ($("website").value) return; // bot
   const mc = $("mc").value.trim(), dc = $("dc").value.trim(), list = chosen();
   const ed = $("ed").value;
+  if (!checkNames()) return;
   const nameOk = ed === "Bedrock" ? /^[A-Za-z0-9 _#.]{1,20}$/ : /^[A-Za-z0-9_]{3,16}$/;
   if (!nameOk.test(mc)) return show(ed === "Bedrock" ? "Enter your Bedrock username exactly as it appears in game." : "Enter a valid Java username (3-16 letters, numbers or underscores).", true);
   if (!dc) return show("Enter your Discord username so staff can reach you.", true);
