@@ -9,7 +9,105 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css">
+<style>
+:root{
+  --bg:#08142b; --bg2:#0d1f42; --card:#0f2a52; --card2:#123465; --line:#2a5496;
+  --text:#f4f8ff; --muted:#a9bde0; --red:#e0413b; --red-edge:#8f1f1c; --green:#2fa65a; --gold:#ffcf5a;
+  --blue:#2f6bff; --snow:#ffffff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Figtree,system-ui,sans-serif;line-height:1.55;
+  background:radial-gradient(1200px 600px at 50% 0%,#17356f 0%,transparent 70%),linear-gradient(var(--bg2),var(--bg) 60%);background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3{font-family:"Pixelify Sans",monospace;margin:0;line-height:1.05;font-weight:700}
+a{color:#9fd3ff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* maintenance banner (unchanged behaviour) */
+#maint{position:relative;z-index:40;text-align:center;padding:14px 20px;background:#7a1510;color:#fff;font-weight:600;border-bottom:3px solid #ff5a4d;box-shadow:0 0 18px 4px rgba(255,64,48,.75),0 0 46px 10px rgba(255,64,48,.4);animation:maintglow 2.2s ease-in-out infinite}
+#maint[hidden]{display:none}
+#maint a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@keyframes maintglow{50%{box-shadow:0 0 28px 8px rgba(255,64,48,.95),0 0 70px 18px rgba(255,64,48,.55)}}
+
+/* christmas lights */
+.lights{position:relative;z-index:30;height:34px;display:flex;justify-content:space-between;overflow:hidden;padding:0 6px;
+  background:linear-gradient(#0000 0 0);border-bottom:0}
+.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#0a1a16}
+.lights i{position:relative;display:block;width:14px;height:22px;margin-top:3px;border-radius:2px 2px 7px 7px;background:var(--c);
+  box-shadow:0 0 12px 3px var(--c);animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:"";position:absolute;left:3px;top:-4px;width:8px;height:5px;background:#0a1a16}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,20,43,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1332px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;transition:background .15s,color .15s}
+.pill:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.pill.on{background:linear-gradient(#3b78ff,#2459e0);color:#fff;box-shadow:0 6px 18px rgba(47,107,255,.45)}
+.pill svg{width:18px;height:18px;fill:currentColor}
+.spacer{flex:1}
+.cart{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.cart .ic{width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.cart .ic svg{width:20px;height:20px;fill:#fff}
+.cart b{display:block;font-size:.9rem;line-height:1.1}
+.cart span{font-size:.82rem;color:var(--muted)}
+
+
+/* buttons */
+.btn,button.btn{font:inherit;font-weight:700;cursor:pointer;border:0;color:#fff;background:var(--red);padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-block;text-align:center;box-shadow:0 4px 0 var(--red-edge);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(1px);box-shadow:0 3px 0 var(--red-edge)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--red-edge)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+
+/* snow cap on cards: one even tile, so no gaps or uneven blobs */
+.snowcap{position:relative;overflow:hidden}
+.snowcap::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--cap,22px);z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 20'%3E%3Cg transform='translate(0 2)' fill='%23a9c4ec'%3E%3Crect width='48' height='8'/%3E%3Ccircle cx='9' cy='8' r='8'/%3E%3Ccircle cx='26' cy='8' r='5'/%3E%3Ccircle cx='40' cy='8' r='7'/%3E%3C/g%3E%3Cg fill='%23f6faff'%3E%3Crect width='48' height='8'/%3E%3Ccircle cx='9' cy='8' r='8'/%3E%3Ccircle cx='26' cy='8' r='5'/%3E%3Ccircle cx='40' cy='8' r='7'/%3E%3C/g%3E%3C/svg%3E") repeat-x left top/calc(var(--cap,22px)*2.4) var(--cap,22px)}
+.spark{animation:twinkle 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+
+/* page header for sub pages */
+.pagehead{max-width:900px;margin:0 auto;padding:34px 20px 24px;display:flex;align-items:center;gap:26px}
+.pagehead .lg{position:relative;width:110px;flex:none}
+.pagehead .lg::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(120,190,255,.35),transparent 65%)}
+.pagehead .lg img{position:relative;width:100%;height:auto;display:block;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.pagehead .hat{position:absolute;z-index:2;width:44%;right:-6%;top:-12%;transform:rotate(18deg);transform-origin:20% 90%;animation:wiggle 4s ease-in-out infinite}
+.pagehead h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.pagehead p{margin:6px 0 0;color:var(--muted)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes wiggle{50%{transform:rotate(11deg)}}
+
+/* sheet = card holding a legal page or the order form */
+.sheet{position:relative;max-width:900px;margin:0 auto 64px;padding:44px 40px 36px;background:linear-gradient(var(--card),#0c2347);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sheetwrap{padding:0 20px}
+.sheet h2{font-size:1.55rem;margin:34px 0 10px;padding-left:16px;border-left:6px solid var(--red)}
+.sheet h2:first-of-type{margin-top:8px}
+.sheet p,.sheet li{max-width:68ch}
+.sheet p{margin:0 0 12px;color:var(--muted)}
+.sheet ul{padding-left:22px;margin:0 0 12px}
+.sheet li{color:var(--muted);margin-bottom:6px}
+.sheet li::marker{color:var(--green)}
+.sheet strong{color:var(--text)}
+.sheet .updated{color:var(--gold);margin:0 0 20px;font-weight:600}
+@media (max-width:600px){.sheet{padding:40px 22px 28px}.pagehead{flex-direction:column;text-align:center}}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.92rem;position:relative;z-index:1}
+footer .in{max-width:1332px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px}
+.fb{display:flex;align-items:center;gap:14px}.fb img{width:46px;height:46px}
+footer p{margin:0}
+footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration:none}footer nav a:hover{color:var(--text);text-decoration:underline}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:60;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #snow{display:none}
+}
+
+</style>
 <style>
 .sheet .lead{color:var(--muted);margin:0 0 6px;max-width:60ch}
 .hint{color:var(--muted);font-size:.92rem;margin:4px 0 0}
@@ -248,6 +346,41 @@ $("f").addEventListener("submit", async e => {
 });
 </script>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="theme.js"></script>
+<script>
+/* Shared by every page: Christmas lights + falling snow */
+(function () {
+  var box = document.getElementById("lights");
+  if (box) {
+    var cols = ["#ff4b44", "#ffd24a", "#3ddc84", "#4aa3ff"], n = Math.ceil(innerWidth / 46);
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement("i");
+      b.style.setProperty("--c", cols[i % 4]);
+      b.style.setProperty("--d", (i * 0.37 % 2.4).toFixed(2) + "s");
+      box.appendChild(b);
+    }
+  }
+  var c = document.getElementById("snow");
+  if (!c || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var x = c.getContext("2d"), w, h, flakes = [];
+  function size() {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    flakes = Array.from({ length: Math.min(140, Math.floor(w / 9)) }, function () {
+      return { x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, s: .4 + Math.random() * 1.1, d: Math.random() * 6.28 };
+    });
+  }
+  size(); addEventListener("resize", size);
+  (function tick() {
+    x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.85)";
+    for (var k = 0; k < flakes.length; k++) {
+      var f = flakes[k];
+      f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .5;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      x.fillRect(Math.round(f.x), Math.round(f.y), f.r, f.r);
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+</script>
 </body>
 </html>
