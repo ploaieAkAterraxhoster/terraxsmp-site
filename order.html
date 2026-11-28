@@ -3,150 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Place an order – Terrax SMP</title>
+<title>Place an order - Terrax SMP</title>
+<meta name="description" content="Order crate keys, shards and ranks for Terrax SMP.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{
-  --bg:#0d3350; --panel:#134566; --panel2:#0f3a58; --line:#245f86; --text:#f2fbff; --muted:#a9cde0;
-  --accent:#a6e22e; --accent-edge:#5f8f12; --ink:#10300f; --leaf:#4c9a2a; --link:#8fdcff; --bad:#ef6a5e;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme:light){
-  :root{--bg:#e8f4fa; --panel:#ffffff; --panel2:#f2f9fd; --line:#b9d8e8; --text:#0d2b40; --muted:#47697d; --link:#0f5f99; --bad:#b3261e; --accent-edge:#6a9c14; color-scheme:light}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:"Pixelify Sans",monospace;line-height:1.05;margin:0;font-weight:700}
-a{color:var(--link)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-
-button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;background:var(--accent);color:var(--ink);padding:12px 24px;border-radius:2px;text-decoration:none;display:inline-block;box-shadow:0 4px 0 var(--accent-edge);transition:transform .08s,box-shadow .08s}
-button:hover,.btn:hover{transform:translateY(1px);box-shadow:0 3px 0 var(--accent-edge)}
-button:active,.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--accent-edge)}
-button:disabled{opacity:.6;cursor:wait;transform:none}
-
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Pixelify Sans",monospace;font-weight:700;font-size:1.3rem;color:var(--text);text-decoration:none}
-.brand img{width:36px;height:36px;display:block}
-.nav .back{color:var(--muted);text-decoration:none;font-weight:500}
-.nav .back:hover{color:var(--text)}
-
-main.wrap{max-width:760px;padding-top:44px;padding-bottom:0}
-h1{font-size:clamp(2.4rem,7vw,3.4rem);margin-bottom:10px}
-h2{font-size:1.7rem;margin:38px 0 6px}
-.lead{color:var(--muted);margin:0;max-width:56ch}
+.sheet .lead{color:var(--muted);margin:0 0 6px;max-width:60ch}
 .hint{color:var(--muted);font-size:.92rem;margin:4px 0 0}
-
 label{display:block;font-weight:600;margin:18px 0 6px}
-input[type=text],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:2px;padding:10px 12px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--text);background:#0a2146;border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0}
 textarea{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 @media (max-width:600px){.two{grid-template-columns:1fr}}
-
 .items{display:grid;gap:10px;margin-top:14px}
-.item{--c:#888;display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--c);padding:10px 14px}
-.item.on{background:color-mix(in srgb,var(--c) 14%,var(--panel));border-color:var(--c)}
+.item{--c:#888;display:flex;align-items:center;gap:14px;background:#0a2146;border:2px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;transition:background .15s,border-color .15s}
+.item.on{background:color-mix(in srgb,var(--c) 16%,#0a2146);border-color:var(--c)}
 .item .cube{width:40px;height:40px;flex:none}
 .item .info{flex:1;min-width:0}
 .item .info b{display:block;font-weight:600;line-height:1.3}
 .item .info small{color:var(--muted)}
 .cube polygon{stroke:rgba(0,0,0,.3);stroke-width:1.5;stroke-linejoin:round}
-.cube .t{fill:color-mix(in srgb,var(--c) 60%,#fff)}
-.cube .l{fill:var(--c)}
-.cube .r{fill:color-mix(in srgb,var(--c) 62%,#000)}
+.cube .t{fill:color-mix(in srgb,var(--c) 60%,#fff)}.cube .l{fill:var(--c)}.cube .r{fill:color-mix(in srgb,var(--c) 62%,#000)}
 .step{display:flex;align-items:stretch}
-.step button{padding:0;width:38px;height:38px;font-size:1.3rem;line-height:1;background:var(--panel2);color:var(--text);border:2px solid var(--line);box-shadow:none;border-radius:2px}
-.step button:hover{background:var(--line);transform:none;box-shadow:none}
-.step button:active{transform:none}
+.step button{padding:0;width:38px;height:38px;font:inherit;font-size:1.3rem;line-height:1;background:#12305e;color:var(--text);border:2px solid var(--line);cursor:pointer;border-radius:8px 0 0 8px}
+.step button.plus{border-radius:0 8px 8px 0}
+.step button:hover{background:var(--line)}
 .step input{width:50px;height:38px;text-align:center;font:inherit;font-weight:600;color:var(--text);background:var(--bg);border:2px solid var(--line);border-inline:0;border-radius:0;padding:0;-moz-appearance:textfield}
 .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-
-.summary{position:sticky;bottom:0;z-index:10;margin:40px -20px 0;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:2px solid var(--line)}
+.hp{position:absolute;left:-9999px}
+.terms{color:var(--muted);font-size:.9rem;margin:26px 0 0;max-width:62ch}
+#msg{margin-top:18px;padding:12px 14px;border-left:4px solid var(--green);background:#0a2146;border-radius:0 8px 8px 0;display:none}
+#msg.err{border-color:var(--red)}
+.sheet{margin-bottom:130px}
+.summary{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(8,20,43,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.summary .in{max-width:900px;margin:0 auto}
 .total{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .total .sum{font-family:"Pixelify Sans",monospace;font-size:1.9rem;font-weight:700;display:flex;gap:14px;align-items:baseline}
 .total .sum span:first-child{font-size:1.2rem;color:var(--muted);font-weight:500}
-.hp{position:absolute;left:-9999px}
-#msg{margin-top:14px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--panel);display:none}
-#msg.err{border-color:var(--bad)}
-.terms{color:var(--muted);font-size:.9rem;margin:26px 0 56px;max-width:62ch}
-@media (prefers-reduced-motion:reduce){button,.btn{transition:none}}
 </style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="logo-small.png" width="36" height="36" alt="">Terrax SMP</a>
-    <a class="back" href="./">Back to the site</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <div class="bar">
+    <a class="pill" href="./"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>Home</a>
+    <a class="pill" href="./#about"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg>About</a>
+    <span class="spacer"></span>
+    <a class="cart" href="order"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10l2-8H7.2M9 20a1.5 1.5 0 1 0 0 .01M17 20a1.5 1.5 0 1 0 0 .01"/></svg></span><div><b>Cart</b><span>Order</span></div></a>
   </div>
+</nav>
+<header class="pagehead">
+  <div class="lg"><img src="logo.png" width="640" height="640" alt="Terrax SMP logo"><svg class="hat" viewBox="0 0 64 56" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="30" width="48" height="12" fill="#fff"/><rect x="14" y="14" width="36" height="16" fill="#e0413b"/><rect x="22" y="6" width="26" height="8" fill="#e0413b"/><rect x="34" y="0" width="14" height="8" fill="#c22f2a"/><rect x="44" y="0" width="12" height="12" fill="#fff"/><rect x="14" y="14" width="8" height="16" fill="#c22f2a"/></svg></div>
+  <div><h1>Place an order</h1><p>Pick your items and we will contact you on Discord.</p></div>
 </header>
+<div class="sheetwrap">
+<article class="sheet snowcap">
+<p class="lead">Fill this in and our staff will contact you on Discord to confirm and arrange payment. You don't pay on this page.</p>
+<form id="f" novalidate>
+<h2>Your details</h2>
+<label for="ed">Minecraft edition</label>
+<select id="ed"><option>Java</option><option>Bedrock</option></select>
+<div class="two">
+<div><label for="mc">Minecraft username</label><input type="text" id="mc" maxlength="20" autocomplete="off" required></div>
+<div><label for="dc">Your Discord username</label><input type="text" id="dc" maxlength="40" autocomplete="off" required></div>
+</div>
+<p class="hint">Staff will message you or invite you to a ticket on our Discord. <a id="dlink" href="#" target="_blank" rel="noopener">Join the Discord</a> first so we can reach you.</p>
 
-<main class="wrap">
-  <h1>Place an order</h1>
-  <p class="lead">Fill this in and our staff will contact you on Discord to confirm and arrange payment. You don't pay on this page.</p>
+<h2>Crate keys</h2>
+<p class="hint">Each pack gives you 10 keys of that crate for the price shown. Choose how many packs you want.</p>
+<div class="items" id="crates"></div>
 
-  <form id="f" novalidate>
-    <h2>Your details</h2>
-    <label for="ed">Minecraft edition</label>
-    <select id="ed"><option>Java</option><option>Bedrock</option></select>
-    <div class="two">
-      <div>
-        <label for="mc">Minecraft username</label>
-        <input type="text" id="mc" maxlength="20" autocomplete="off" required>
-      </div>
-      <div>
-        <label for="dc">Your Discord username</label>
-        <input type="text" id="dc" maxlength="40" autocomplete="off" required>
-      </div>
+<h2>Shards</h2>
+<p class="hint">Choose how many of each shard pack you want. Shards are added to your account once payment is confirmed.</p>
+<div class="items" id="shards"></div>
+
+<h2>Ranks</h2>
+<p class="hint">Choose one-time or monthly for each rank. Monthly ranks last 30 days from delivery and are not renewed automatically: order again to keep yours. Member is free, so it isn't listed.</p>
+<div class="items" id="ranks"></div>
+
+<h2>Payment and notes</h2>
+<label for="pay">Preferred payment method</label>
+<select id="pay"></select>
+<label for="note">Notes (optional)</label>
+<textarea id="note" maxlength="500"></textarea>
+<input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div id="msg" role="status" aria-live="polite"></div>
+</form>
+<p class="terms">By ordering you agree to our <a href="terms">Terms of Service</a>, including that sales are final once items are delivered and that chargebacks lead to a permanent ban. See our <a href="privacy">Privacy Policy</a> for how we use what you enter here. Terrax SMP is not affiliated with Mojang or Microsoft.</p>
+</article>
+<div class="summary"><div class="in"><div class="total">
+<div class="sum"><span>Total today</span><span id="total">€0.00</span></div>
+<button class="btn" type="submit" id="send" form="f">Send order</button>
+</div></div></div>
+</div>
+<footer>
+  <div class="in">
+    <div class="fb"><img src="logo-small.png" width="46" height="46" alt="">
+      <div><p>&copy; <span id="year">2026</span> Terrax SMP. All rights reserved.</p><p>Terrax SMP is not affiliated with Mojang or Microsoft.</p></div>
     </div>
-    <p class="hint">Staff will message you or invite you to a ticket on our Discord. <a id="dlink" href="#" target="_blank" rel="noopener">Join the Discord</a> first so we can reach you.</p>
-
-    <h2>Crate keys</h2>
-    <p class="hint">Each pack gives you 10 keys of that crate for the price shown. Choose how many packs you want.</p>
-    <div class="items" id="crates"></div>
-
-    <h2>Ranks</h2>
-    <p class="hint">Choose one-time or monthly for each rank. Monthly ranks last 30 days from delivery and are not renewed automatically: order again to keep yours. Member is free, so it isn't listed.</p>
-    <div class="items" id="ranks"></div>
-
-    <h2>Payment and notes</h2>
-    <label for="pay">Preferred payment method</label>
-    <select id="pay"></select>
-
-    <label for="note">Notes (optional)</label>
-    <textarea id="note" maxlength="500"></textarea>
-
-    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-    <div class="summary">
-      <div class="total">
-        <div class="sum"><span>Total today</span><span id="total">€0.00</span></div>
-        <button type="submit" id="send">Send order</button>
-      </div>
-      <div id="msg" role="status" aria-live="polite"></div>
-    </div>
-  </form>
-
-  <p class="terms">By ordering you agree that sales are final once items are delivered and that chargebacks lead to a permanent ban. Terrax SMP is not affiliated with Mojang or Microsoft.</p>
-</main>
-
+    <nav aria-label="Legal"><a href="privacy">Privacy Policy</a><a href="terms">Terms of Service</a><a href="license">License</a></nav>
+  </div>
+</footer>
 <script>
 /* ---- EDIT THESE ---- */
 const WEBHOOK_URL = "https://canary.discord.com/api/webhooks/1570414317373755405/uazd5L1Pa_pU2v5DpZqW5DRcMSL2B88-oMZzrw-jUC4DETQ4ulFIjzpTgnYypu7ZoaMv";
 const DISCORD_INVITE = "https://discord.gg/yK6DUpNHT4";
 const PAYMENT_METHODS = ["PayPal", "Revolut", "Bank transfer"]; // change to what you accept
-const ITEMS = [ // keep in sync with index.html
+const ITEMS = [ // keep in sync with index.html (crates, shard packs and ranks)
   { name: "Common Crate Key Pack (10 keys)", price: 1.50, g: "crates", color: "#d9dedb" },
   { name: "Rare Crate Key Pack (10 keys)", price: 3.00, g: "crates", color: "#6b8e23" },
   { name: "Spawner Crate Key Pack (10 keys)", price: 5.00, g: "crates", color: "#c0392b" },
   { name: "Prime Crate Key Pack (10 keys)", price: 8.00, g: "crates", color: "#9b59d0" },
   { name: "Apex Crate Key Pack (10 keys)", price: 12.00, g: "crates", color: "#f08a24" },
   { name: "Core Crate Key Pack (10 keys)", price: 20.00, g: "crates", color: "#22b8cf" },
+  { name: "Snowflake Pack (300 shards)", price: 1.50, g: "shards", color: "#9fe3ff", sub: "300 shards" },
+  { name: "Candy Cane Pack (800 shards)", price: 3.50, g: "shards", color: "#ff5d5d", sub: "800 shards" },
+  { name: "Ornament Pack (2,000 shards)", price: 8.00, g: "shards", color: "#3ddc84", sub: "2,000 shards" },
+  { name: "Gift Box Pack (5,000 shards)", price: 18.00, g: "shards", color: "#ffcf5a", sub: "5,000 shards" },
+  { name: "Santa's Sack (12,000 shards)", price: 40.00, g: "shards", color: "#c779ff", sub: "12,000 shards" },
   { name: "Plus Rank", price: 2.50, max: 1, g: "ranks", color: "#5555ff" },
   { name: "Plus Rank (monthly)", price: 1.00, max: 1, g: "ranks", color: "#5555ff", monthly: true },
   { name: "VIP Rank", price: 5.00, max: 1, g: "ranks", color: "#55ff55" },
@@ -181,7 +160,7 @@ ITEMS.forEach((it, i) => {
   row.innerHTML = CUBE + '<div class="info"><b></b><small></small></div>' +
     '<div class="step"><button type="button" class="minus"></button><input type="number"><button type="button" class="plus"></button></div>';
   row.querySelector("b").textContent = it.name;
-  row.querySelector("small").textContent = it.g === "crates" ? eur(it.price) + " for 10 keys" : it.monthly ? eur(it.price) + " per month" : (it.g === "ranks" ? eur(it.price) + " one-time" : eur(it.price));
+  row.querySelector("small").textContent = it.g === "crates" ? eur(it.price) + " for 10 keys" : it.g === "shards" ? eur(it.price) + " for " + it.sub : it.monthly ? eur(it.price) + " per month" : (it.g === "ranks" ? eur(it.price) + " one-time" : eur(it.price));
   const q = row.querySelector("input");
   q.min = 0; q.max = max; q.step = step; q.value = 0;
   q.setAttribute("aria-label", "Quantity of " + it.name);
@@ -268,5 +247,7 @@ $("f").addEventListener("submit", async e => {
   $("send").disabled = false;
 });
 </script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="theme.js"></script>
 </body>
 </html>
