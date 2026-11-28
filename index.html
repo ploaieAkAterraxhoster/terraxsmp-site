@@ -210,6 +210,16 @@ main{max-width:1332px;margin:0 auto;padding:0 20px 60px}
 }
 @media (max-width:520px){.cta .t2{display:none}.cta .t1{font-size:1.15rem}.cta .circle{width:46px;height:46px}.big{padding:24px}.big h2{font-size:1.6rem}.cart div{display:none}}
 
+
+#devgate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(4,10,24,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#devgate[hidden]{display:none}
+#devgate .box{max-width:560px;text-align:center;padding:36px 32px;border:2px solid #ff4b44;border-radius:18px;background:#10080f;box-shadow:0 0 40px rgba(255,75,68,.45),inset 0 0 30px rgba(255,75,68,.12);animation:gatein .3s ease-out}
+#devgate p{margin:0 0 26px;color:#ff4b44;font-family:"Pixelify Sans",monospace;font-weight:700;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.25;text-shadow:0 0 14px rgba(255,75,68,.55)}
+#devgate p b{color:#ff8a84;word-break:break-all}
+#devgate .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#devgate .btn.leave{background:#2a1f2e;box-shadow:0 4px 0 #120c15;color:#ffb3ae}
+body.gated{overflow:hidden}
+@keyframes gatein{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .big.wide{grid-column:1/-1;min-height:170px}
 .crate.snowcap{--cap:16px}
 .crate.snowcap .top{padding-top:32px}
@@ -221,6 +231,13 @@ main{max-width:1332px;margin:0 auto;padding:0 20px 60px}
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div id="devgate" role="alertdialog" aria-modal="true" aria-labelledby="devtext" hidden>
+  <div class="box">
+    <p id="devtext">TerraxSMP is currently in development, Continue on to <b id="devlink">terraxsmp.online</b>?</p>
+    <div class="row"><button type="button" class="btn" id="devyes">Continue</button><button type="button" class="btn leave" id="devno">Leave</button></div>
+  </div>
+</div>
+
 
 <div id="maint" role="alert" hidden>TerraxSMP is currently experiencing maintenance, we will be announcing when the server isn't in maintenance anymore at our <a href="https://discord.gg/yK6DUpNHT4" target="_blank" rel="noopener">Discord</a>.</div>
 
@@ -529,6 +546,23 @@ checkStatus();
 setInterval(checkStatus, 60000);
 
 
+
+
+/* ---- "In development" gate (asked once per browser session) ---- */
+(function () {
+  const gate = document.getElementById("devgate");
+  try { if (sessionStorage.getItem("devOk")) return; } catch (e) {}
+  document.getElementById("devlink").textContent = location.host || "terraxsmp.online";
+  gate.hidden = false; document.body.classList.add("gated");
+  const yes = document.getElementById("devyes"); yes.focus();
+  yes.addEventListener("click", () => {
+    gate.hidden = true; document.body.classList.remove("gated");
+    try { sessionStorage.setItem("devOk", "1"); } catch (e) {}
+  });
+  document.getElementById("devno").addEventListener("click", () => {
+    if (history.length > 1) history.back(); else location.href = "about:blank";
+  });
+})();
 
 const toast = document.getElementById("toast");
 document.getElementById("copy").addEventListener("click", async () => {
