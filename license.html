@@ -109,6 +109,17 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
 
 </style>
 <style></style>
+<style id="pop-css">
+/* subtle entrance animation (disabled automatically by the prefers-reduced-motion rule above) */
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pop{animation:pop .45s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.pop-drop{animation:drop .4s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.pop-rise{animation:rise .45s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+#devgate .box{animation:pop .4s cubic-bezier(.22,.61,.36,1) backwards}
+#maint{animation-name:drop,maintglow;animation-duration:.4s,2.2s;animation-iteration-count:1,infinite}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -209,6 +220,43 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
   })();
 })();
 
+</script>
+<script id="pop-js">
+/* Everything pops in when a page opens, and again when you switch tabs on the home page */
+(function () {
+  var groups = [
+    [".nav, .lights", "pop-drop"],
+    [".pagehead .lg, .pagehead h1, .pagehead p", "pop"],
+    [".hero-grid > *", "pop"],
+    [".sheet", "pop"],
+    [".view:not([hidden]) > h2, .view:not([hidden]) > p, .view:not([hidden]) .cards > *, .view:not([hidden]) .grid > *", "pop"],
+    ["footer", "pop-rise"]
+  ];
+  function play(root) {
+    var i = 0;
+    groups.forEach(function (g) {
+      root.querySelectorAll(g[0]).forEach(function (el) {
+        if (el.closest("#devgate")) return;
+        el.classList.remove("pop", "pop-drop", "pop-rise");
+        void el.offsetWidth;
+        el.style.setProperty("--i", Math.min(i++, 8));
+        el.classList.add(g[1]);
+      });
+    });
+  }
+  play(document);
+  var views = document.querySelectorAll(".view");
+  if (views.length) {
+    var shown = null;
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var v = m.target;
+        if (!v.hidden && v !== shown) { shown = v; play(v.parentNode); }
+        else if (v.hidden && v === shown) shown = null;
+      });
+    }).observe(document.querySelector("main"), { attributes: true, attributeFilter: ["hidden"], subtree: true });
+  }
+})();
 </script>
 </body>
 </html>
