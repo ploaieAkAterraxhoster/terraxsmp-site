@@ -120,6 +120,14 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
 #devgate .box{animation:pop .4s cubic-bezier(.22,.61,.36,1) backwards}
 #maint{animation-name:drop,maintglow;animation-duration:.4s,2.2s;animation-iteration-count:1,infinite}
 </style>
+<style id="login-css">
+.lgnbtn{display:inline-flex;align-items:center;gap:9px;max-width:190px;margin-right:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.lgnbtn:hover{background:rgba(255,255,255,.09);border-color:#4a78c8}
+.lgnbtn svg{width:18px;height:18px;flex:none}
+.lgnbtn img{width:22px;height:22px;border-radius:5px;flex:none;image-rendering:pixelated}
+.lgnbtn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){.lgnbtn{padding:8px 12px;max-width:130px}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -129,6 +137,7 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
     <a class="pill" href="./"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>Home</a>
     <a class="pill" href="./#about"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg>About</a>
     <span class="spacer"></span>
+    <a class="lgnbtn" id="lgnbtn" href="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>Log in</a>
     <a class="cart" href="order"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10l2-8H7.2M9 20a1.5 1.5 0 1 0 0 .01M17 20a1.5 1.5 0 1 0 0 .01"/></svg></span><div><b>Cart</b><span>Order</span></div></a>
   </div>
 </nav>
@@ -228,6 +237,17 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
   })();
 })();
 
+</script>
+<script id="login-js">
+/* Shows your name in the nav once you have logged in on /login, and fills in the order form. Stored only in this browser. */
+(function () {
+  var u = null; try { u = JSON.parse(localStorage.getItem("terraxLogin")); } catch (_) {}
+  if (!u || !u.name) return;
+  var b = document.getElementById("lgnbtn");
+  if (b) { b.innerHTML = '<img src="steve.png" alt=""><span class="nm"></span>'; b.querySelector(".nm").textContent = u.name; b.setAttribute("aria-label", "Account: " + u.name); }
+  var ed = document.getElementById("ed"), mc = document.getElementById("mc");
+  if (ed && mc && !mc.value) { ed.value = u.edition; mc.value = u.name; }
+})();
 </script>
 <script id="pop-js">
 /* Everything pops in when a page opens, and again when you switch tabs on the home page */

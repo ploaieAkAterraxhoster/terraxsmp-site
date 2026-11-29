@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in - Terrax SMP</title>
+<meta name="description" content="Log in to Terrax SMP with your Minecraft username.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08142b; --bg2:#0d1f42; --card:#0f2a52; --card2:#123465; --line:#2a5496;
+  --text:#f4f8ff; --muted:#a9bde0; --red:#e0413b; --red-edge:#8f1f1c; --green:#2fa65a; --gold:#ffcf5a;
+  --blue:#2f6bff; --snow:#ffffff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Figtree,system-ui,sans-serif;line-height:1.55;
+  background:radial-gradient(1200px 600px at 50% 0%,#17356f 0%,transparent 70%),linear-gradient(var(--bg2),var(--bg) 60%);background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3{font-family:"Pixelify Sans",monospace;margin:0;line-height:1.05;font-weight:700}
+a{color:#9fd3ff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* maintenance banner (unchanged behaviour) */
+#maint{position:relative;z-index:40;text-align:center;padding:14px 20px;background:#7a1510;color:#fff;font-weight:600;border-bottom:3px solid #ff5a4d;box-shadow:0 0 18px 4px rgba(255,64,48,.75),0 0 46px 10px rgba(255,64,48,.4);animation:maintglow 2.2s ease-in-out infinite}
+#maint[hidden]{display:none}
+#maint a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@keyframes maintglow{50%{box-shadow:0 0 28px 8px rgba(255,64,48,.95),0 0 70px 18px rgba(255,64,48,.55)}}
+
+/* christmas lights */
+.lights{position:relative;z-index:30;height:34px;display:flex;justify-content:space-between;overflow:hidden;padding:0 6px;
+  background:linear-gradient(#0000 0 0);border-bottom:0}
+.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#0a1a16}
+.lights i{position:relative;display:block;width:14px;height:22px;margin-top:3px;border-radius:2px 2px 7px 7px;background:var(--c);
+  box-shadow:0 0 12px 3px var(--c);animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:"";position:absolute;left:3px;top:-4px;width:8px;height:5px;background:#0a1a16}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,20,43,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1332px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;transition:background .15s,color .15s}
+.pill:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.pill.on{background:linear-gradient(#3b78ff,#2459e0);color:#fff;box-shadow:0 6px 18px rgba(47,107,255,.45)}
+.pill svg{width:18px;height:18px;fill:currentColor}
+.spacer{flex:1}
+.cart{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.cart .ic{width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.cart .ic svg{width:20px;height:20px;fill:#fff}
+.cart b{display:block;font-size:.9rem;line-height:1.1}
+.cart span{font-size:.82rem;color:var(--muted)}
+
+
+/* buttons */
+.btn,button.btn{font:inherit;font-weight:700;cursor:pointer;border:0;color:#fff;background:var(--red);padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-block;text-align:center;box-shadow:0 4px 0 var(--red-edge);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(1px);box-shadow:0 3px 0 var(--red-edge)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--red-edge)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+
+/* snow cap on cards: one even tile, so no gaps or uneven blobs */
+.snowcap{position:relative;overflow:hidden}
+.snowcap::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--cap,22px);z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 20'%3E%3Cg transform='translate(0 2)' fill='%23a9c4ec'%3E%3Crect width='48' height='8'/%3E%3Ccircle cx='9' cy='8' r='8'/%3E%3Ccircle cx='26' cy='8' r='5'/%3E%3Ccircle cx='40' cy='8' r='7'/%3E%3C/g%3E%3Cg fill='%23f6faff'%3E%3Crect width='48' height='8'/%3E%3Ccircle cx='9' cy='8' r='8'/%3E%3Ccircle cx='26' cy='8' r='5'/%3E%3Ccircle cx='40' cy='8' r='7'/%3E%3C/g%3E%3C/svg%3E") repeat-x left top/calc(var(--cap,22px)*2.4) var(--cap,22px)}
+.spark{animation:twinkle 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+
+/* page header for sub pages */
+.pagehead{max-width:900px;margin:0 auto;padding:34px 20px 24px;display:flex;align-items:center;gap:26px}
+.pagehead .lg{position:relative;width:110px;flex:none}
+.pagehead .lg::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(120,190,255,.35),transparent 65%)}
+.pagehead .lg img{position:relative;width:100%;height:auto;display:block;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.pagehead .hat{position:absolute;z-index:2;width:44%;right:-6%;top:-12%;transform:rotate(18deg);transform-origin:20% 90%;animation:wiggle 4s ease-in-out infinite}
+.pagehead h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.pagehead p{margin:6px 0 0;color:var(--muted)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes wiggle{50%{transform:rotate(11deg)}}
+
+/* sheet = card holding a legal page or the order form */
+.sheet{position:relative;max-width:900px;margin:0 auto 64px;padding:44px 40px 36px;background:linear-gradient(var(--card),#0c2347);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sheetwrap{padding:0 20px}
+.sheet h2{font-size:1.55rem;margin:34px 0 10px;padding-left:16px;border-left:6px solid var(--red)}
+.sheet h2:first-of-type{margin-top:8px}
+.sheet p,.sheet li{max-width:68ch}
+.sheet p{margin:0 0 12px;color:var(--muted)}
+.sheet ul{padding-left:22px;margin:0 0 12px}
+.sheet li{color:var(--muted);margin-bottom:6px}
+.sheet li::marker{color:var(--green)}
+.sheet strong{color:var(--text)}
+.sheet .updated{color:var(--gold);margin:0 0 20px;font-weight:600}
+@media (max-width:600px){.sheet{padding:40px 22px 28px}.pagehead{flex-direction:column;text-align:center}}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.92rem;position:relative;z-index:1}
+footer .in{max-width:1332px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px}
+.fb{display:flex;align-items:center;gap:14px}.fb img{width:46px;height:46px}
+footer p{margin:0}
+footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration:none}footer nav a:hover{color:var(--text);text-decoration:underline}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:60;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #snow{display:none}
+}
+
+</style>
+<style></style>
+<style id="pop-css">
+/* subtle entrance animation (disabled automatically by the prefers-reduced-motion rule above) */
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pop{animation:pop .45s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.pop-drop{animation:drop .4s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.pop-rise{animation:rise .45s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+#devgate .box{animation:pop .4s cubic-bezier(.22,.61,.36,1) backwards}
+#maint{animation-name:drop,maintglow;animation-duration:.4s,2.2s;animation-iteration-count:1,infinite}
+</style>
+<style id="login-css">
+.lgnbtn{display:inline-flex;align-items:center;gap:9px;max-width:190px;margin-right:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.lgnbtn:hover{background:rgba(255,255,255,.09);border-color:#4a78c8}
+.lgnbtn svg{width:18px;height:18px;flex:none}
+.lgnbtn img{width:22px;height:22px;border-radius:5px;flex:none;image-rendering:pixelated}
+.lgnbtn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){.lgnbtn{padding:8px 12px;max-width:130px}}
+</style>
+<style id="loginpage-css">
+.lgn-wrap{min-height:calc(100vh - 340px);display:grid;place-items:center;padding:34px 20px 64px}
+.lgn-card{position:relative;width:100%;max-width:560px;padding:30px 32px 32px;text-align:center;color:var(--text);border:1px solid #2a58b8;border-radius:22px;background:linear-gradient(180deg,#0f2a5e,#0a1d44 70%);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(80,140,255,.12) inset}
+.lgn-head{display:block;width:96px;height:96px;margin:0 auto 18px;border-radius:20px;image-rendering:pixelated;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.lgn-card h1{font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:1.9rem;letter-spacing:.02em;margin:0 0 14px;text-transform:uppercase}
+.lgn-sub{margin:0 0 22px;color:var(--muted);font-size:.98rem}
+.lgn-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.lgn-tab{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:10px;border:1px solid transparent;background:#050c20;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.lgn-tab svg{width:17px;height:17px}
+.lgn-tab.on{background:#102a63;border-color:#3b78ff;color:#fff}
+.lgn-field{display:flex;align-items:center;padding:0 18px;height:52px;border-radius:10px;border:1px solid transparent;background:#050c20;cursor:text}
+.lgn-field:focus-within{border-color:#3b78ff;box-shadow:0 0 0 3px rgba(59,120,255,.25)}
+.lgn-dot{color:#fff;font-weight:900;font-size:1.6rem;line-height:1;margin-right:3px;user-select:none;-webkit-user-select:none}
+.lgn-dot[hidden]{display:none}
+.lgn-field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:16px}
+.lgn-field input::placeholder{color:#6e84b4}
+.lgn-err{min-height:1.3em;margin:10px 0 4px;color:#ff8a84;font-size:.9rem;text-align:left}
+.lgn-go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border:0;border-radius:10px;background:linear-gradient(#4a8bff,#2f6bff);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 8px 22px rgba(47,107,255,.45);transition:transform .1s,filter .15s}
+.lgn-go:hover{filter:brightness(1.08)}.lgn-go:active{transform:translateY(1px)}
+.lgn-go svg{width:18px;height:18px}
+.lgn-go.alt{background:#050c20;box-shadow:none;color:#ffb3ae;margin-top:12px}
+.lgn-out p{margin:0 0 22px;color:var(--muted)}
+.lgn-out p b{color:#fff;overflow-wrap:anywhere}
+.lgn-out[hidden],#lgn-in[hidden]{display:none}
+@media (max-width:520px){.lgn-card{padding:26px 18px 24px}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <div class="bar">
+    <a class="pill" href="./"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>Home</a>
+    <a class="pill" href="./#about"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg>About</a>
+    <span class="spacer"></span>
+    <a class="lgnbtn" id="lgnbtn" href="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>Log in</a>
+    <a class="cart" href="order"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10l2-8H7.2M9 20a1.5 1.5 0 1 0 0 .01M17 20a1.5 1.5 0 1 0 0 .01"/></svg></span><div><b>Cart</b><span>Order</span></div></a>
+  </div>
+</nav>
+<main class="lgn-wrap">
+  <section class="lgn-card" aria-labelledby="lgn-title">
+    <img class="lgn-head" src="steve.png" width="96" height="96" alt="">
+    <h1 id="lgn-title">Log in</h1>
+    <div id="lgn-in">
+      <p class="lgn-sub">Enter your Minecraft username.</p>
+      <div class="lgn-tabs" role="group" aria-label="Edition">
+        <button type="button" class="lgn-tab on" data-ed="Java" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v3M11 3v3"/></svg>Java</button>
+        <button type="button" class="lgn-tab" data-ed="Bedrock" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Bedrock</button>
+      </div>
+      <label class="lgn-field" for="lgn-name"><span class="lgn-dot" id="lgn-dot" hidden>.</span><input id="lgn-name" type="text" maxlength="16" placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <p class="lgn-err" id="lgn-err" role="alert"></p>
+      <button type="button" class="lgn-go" id="lgn-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>Continue</button>
+    </div>
+    <div class="lgn-out" id="lgn-out" hidden>
+      <p>You are logged in as <b id="lgn-who"></b> <span id="lgn-ed"></span></p>
+      <a class="lgn-go" href="./">Back to home</a>
+      <button type="button" class="lgn-go alt" id="lgn-logout">Log out</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <div class="fb"><img src="logo-small.png" width="46" height="46" alt="">
+      <div><p>&copy; <span id="year">2026</span> Terrax SMP. All rights reserved.</p><p>Terrax SMP is not affiliated with Mojang or Microsoft.</p></div>
+    </div>
+    <nav aria-label="Legal"><a href="privacy">Privacy Policy</a><a href="terms">Terms of Service</a><a href="license">License</a></nav>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+/* Shared by every page: Christmas lights + falling snow */
+(function () {
+  var box = document.getElementById("lights");
+  if (box) {
+    var cols = ["#ff4b44", "#ffd24a", "#3ddc84", "#4aa3ff"], n = Math.ceil(innerWidth / 46);
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement("i");
+      b.style.setProperty("--c", cols[i % 4]);
+      b.style.setProperty("--d", (i * 0.37 % 2.4).toFixed(2) + "s");
+      box.appendChild(b);
+    }
+  }
+  var c = document.getElementById("snow");
+  if (!c || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var x = c.getContext("2d"), w, h, flakes = [];
+  function size() {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    flakes = Array.from({ length: Math.min(140, Math.floor(w / 9)) }, function () {
+      return { x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, s: .4 + Math.random() * 1.1, d: Math.random() * 6.28 };
+    });
+  }
+  size(); addEventListener("resize", size);
+  (function tick() {
+    x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.85)";
+    for (var k = 0; k < flakes.length; k++) {
+      var f = flakes[k];
+      f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .5;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      x.fillRect(Math.round(f.x), Math.round(f.y), f.r, f.r);
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+</script>
+<script id="login-js">
+/* Shows your name in the nav once you have logged in on /login, and fills in the order form. Stored only in this browser. */
+(function () {
+  var u = null; try { u = JSON.parse(localStorage.getItem("terraxLogin")); } catch (_) {}
+  if (!u || !u.name) return;
+  var b = document.getElementById("lgnbtn");
+  if (b) { b.innerHTML = '<img src="steve.png" alt=""><span class="nm"></span>'; b.querySelector(".nm").textContent = u.name; b.setAttribute("aria-label", "Account: " + u.name); }
+  var ed = document.getElementById("ed"), mc = document.getElementById("mc");
+  if (ed && mc && !mc.value) { ed.value = u.edition; mc.value = u.name; }
+})();
+</script>
+<script id="loginpage-js">
+/* Username login: remembers your Minecraft name in this browser only (no password, nothing is sent anywhere). */
+(function () {
+  var KEY = "terraxLogin", $ = function (id) { return document.getElementById(id); };
+  var nameIn = $("lgn-name"), dot = $("lgn-dot"), err = $("lgn-err"), edition = "Java";
+  function get() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && v.name ? v : null; } catch (_) { return null; } }
+  function set(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (_) {} }
+  function view() {
+    var u = get();
+    $("lgn-in").hidden = !!u; $("lgn-out").hidden = !u;
+    $("lgn-title").textContent = u ? "Logged in" : "Log in";
+    if (u) { $("lgn-who").textContent = u.name; $("lgn-ed").textContent = "(" + u.edition + ")"; }
+  }
+  function setEdition(ed) {
+    edition = ed;
+    document.querySelectorAll(".lgn-tab").forEach(function (t) { var on = t.dataset.ed === ed; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); });
+    dot.hidden = ed !== "Bedrock";          // the dot is outside the input, so it can never be deleted
+    clean(); err.textContent = "";
+  }
+  function clean() {
+    var v = nameIn.value.replace(/^\.+/, "");
+    v = edition === "Bedrock" ? v.replace(/[^A-Za-z0-9_ ]/g, "") : v.replace(/[^A-Za-z0-9_]/g, "");
+    if (v !== nameIn.value) nameIn.value = v;
+  }
+  function submit() {
+    clean();
+    var v = nameIn.value.trim().replace(/ +/g, "_");
+    if (edition === "Java") { if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) return void (err.textContent = "Java usernames are 3-16 letters, numbers or underscores."); }
+    else if (!/^[A-Za-z0-9_]{1,16}$/.test(v)) return void (err.textContent = "Enter your Bedrock name (letters, numbers, spaces) after the dot.");
+    set({ edition: edition, name: (edition === "Bedrock" ? "." : "") + v });
+    var back = "./";
+    try { var r = new URL(document.referrer); if (r.origin === location.origin && !/\/login\/?$/.test(r.pathname)) back = r.href; } catch (_) {}
+    location.href = back;
+  }
+  $("lgn-go").addEventListener("click", submit);
+  $("lgn-logout").addEventListener("click", function () { set(null); var b = $("lgnbtn"); if (b) location.reload(); });
+  nameIn.addEventListener("input", clean);
+  nameIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+  document.querySelectorAll(".lgn-tab").forEach(function (t) { t.addEventListener("click", function () { setEdition(t.dataset.ed); nameIn.focus(); }); });
+  view(); if (!get()) nameIn.focus();
+})();
+</script>
+<script id="pop-js">
+/* Everything pops in when a page opens, and again when you switch tabs on the home page */
+(function () {
+  var groups = [
+    [".nav, .lights", "pop-drop"],
+    [".pagehead .lg, .pagehead h1, .pagehead p", "pop"],
+    [".hero-grid > *", "pop"],
+    [".sheet, .lgn-card", "pop"],
+    [".view:not([hidden]) > h2, .view:not([hidden]) > p, .view:not([hidden]) .cards > *, .view:not([hidden]) .grid > *", "pop"],
+    ["footer", "pop-rise"]
+  ];
+  function play(root) {
+    var i = 0;
+    groups.forEach(function (g) {
+      root.querySelectorAll(g[0]).forEach(function (el) {
+        if (el.closest("#devgate")) return;
+        el.classList.remove("pop", "pop-drop", "pop-rise");
+        void el.offsetWidth;
+        el.style.setProperty("--i", Math.min(i++, 8));
+        el.classList.add(g[1]);
+      });
+    });
+  }
+  play(document);
+  var views = document.querySelectorAll(".view");
+  if (views.length) {
+    var shown = null;
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var v = m.target;
+        if (!v.hidden && v !== shown) { shown = v; play(v.parentNode); }
+        else if (v.hidden && v === shown) shown = null;
+      });
+    }).observe(document.querySelector("main"), { attributes: true, attributeFilter: ["hidden"], subtree: true });
+  }
+})();
+</script>
+</body>
+</html>
