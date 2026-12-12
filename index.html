@@ -271,6 +271,99 @@ body.gated{overflow:hidden}
 .lgnbtn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:520px){.lgnbtn{padding:8px 12px;max-width:130px}}
 </style>
+<meta name="theme-color" content="#08142b">
+<meta property="og:site_name" content="Terrax SMP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terrax SMP – Christmas Store">
+<meta property="og:description" content="Terrax SMP is a premium Minecraft survival server for Java and Bedrock Edition with a player economy, crates and ranks.">
+<meta property="og:image" content="https://terraxsmp.online/logo-wordmark.png">
+<meta name="twitter:card" content="summary_large_image">
+<style id="polish">
+/* ===== polish layer: same look, tighter finish + phone fixes ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:92px;background:#08142b;overflow-x:clip}
+body{min-height:100vh;min-height:100svh;overflow-x:clip;-webkit-tap-highlight-color:rgba(255,207,90,.18);
+  /* eased glow: stops follow a smooth curve, and the fade ends in the same colour so Safari shows no grey fringe */
+  background:radial-gradient(1200px 600px at 50% 0%,rgba(23,53,111,1) 0,rgba(23,53,111,.94) 15%,rgba(23,53,111,.78) 30%,rgba(23,53,111,.5) 50%,rgba(23,53,111,.22) 70%,rgba(23,53,111,.06) 85%,rgba(23,53,111,0) 100%),linear-gradient(var(--bg2),var(--bg) 60%)}
+@media (max-width:900px),(hover:none){body{background-attachment:scroll}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+p,li{text-wrap:pretty;overflow-wrap:break-word}
+a,button,.btn{touch-action:manipulation}
+
+/* numbers and code: slashed zeros, steady digits */
+code,.price,.count,.cta .t1{font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"zero" 1,"tnum" 1}
+.lede code,.note code,.about-cols code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+
+/* small text never goes thin */
+.cart span,.cta .t2,.per,.note,.hint,.terms,footer,.lgn-sub{font-weight:500}
+.cta .t2{font-size:.8rem}
+.cart span{font-size:.85rem}
+.note,.terms{font-size:.95rem}
+
+/* tinted shadows instead of grey/black */
+.crate:hover{box-shadow:0 14px 30px rgba(3,10,34,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.big:hover{box-shadow:0 14px 34px rgba(3,10,34,.55),0 0 0 1px var(--gold)}
+.pagehead .lg img,.logo-wrap img.wm,.big svg.art{filter:drop-shadow(0 12px 14px rgba(3,12,40,.6))}
+.crate,.big,.sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+
+/* eased header + nav edge */
+.nav{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(3,10,34,.8)}
+.crate .top{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,var(--card)) 0,color-mix(in srgb,var(--c) 20%,var(--card)) 45%,color-mix(in srgb,var(--c) 15%,var(--card)) 100%)}
+
+/* titles pick up the pixel marker used in the facts list */
+.view h2.title::before{content:"";display:block;width:12px;height:12px;margin-bottom:14px;background:var(--red);box-shadow:5px 5px 0 var(--green)}
+
+/* buttons stay on one line and are easy to tap */
+.btn,button.btn{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.btns .btn,.crate>.body>.btn{display:flex}
+.back{min-height:44px;margin:0 0 6px}
+footer nav a{padding:10px 0}
+input[type=text]:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,207,90,.3)}
+.lgn-field:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+
+/* real bug: the 290px minimum overflowed screens narrower than ~330px */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+/* perk rows: label stays put, value wraps instead of squeezing */
+.perks li{align-items:baseline}
+.perks:not(.rew) li span:first-child{flex:none}
+.perks li span:last-child{flex:1;min-width:0}
+.sheet a,.sheet li,.sheet p{overflow-wrap:anywhere}
+
+/* touch screens: no sticky hover states */
+@media (hover:none){
+  .big:hover,.crate:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .big:hover svg.art,.crate:hover .cube,.cta:hover .circle{transform:none}
+}
+
+@media (max-width:900px){.hero{min-height:0}.hero-grid{gap:14px 10px}}
+@media (max-width:600px){
+  .bar{padding:0 12px;gap:4px}
+  .pill{padding:9px 12px;gap:6px}
+  .lgnbtn{margin-right:2px}
+  .view h2.title{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .big{gap:12px}
+  .big h2{font-size:1.5rem}
+  .big .tag{display:block;margin:4px 0 0}
+  .sheet h2{font-size:1.35rem}
+  footer .in{flex-direction:column;align-items:flex-start}
+  footer nav{flex-wrap:wrap;gap:4px 22px}
+}
+@media (max-width:520px){
+  .cta{gap:10px}
+  .cta .circle{width:42px;height:42px}.cta .circle svg{width:22px;height:22px}
+  .cta .t1{font-size:1rem;gap:6px;flex-wrap:wrap;row-gap:2px}
+  .count{font-size:.7rem;padding:1px 7px}
+  .lgnbtn.on,.lgnbtn{max-width:104px}
+  .big svg.art{width:84px;height:84px}
+  .lede{font-size:.98rem}
+}
+@media (max-width:370px){.pill svg{display:none}.pill{padding:9px 10px}.hero{padding-left:14px;padding-right:14px}}
+.big img.art{width:150px;height:150px;flex:none;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(3,12,40,.6));transition:transform .3s}
+.big:hover img.art{transform:rotate(-6deg) scale(1.08)}
+.cube.gem{image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(3,12,40,.55))}
+@media (hover:none){.big:hover img.art{transform:none}}
+@media (max-width:900px){.big img.art{width:110px;height:110px}}
+@media (max-width:520px){.big img.art{width:84px;height:84px}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -316,14 +409,7 @@ body.gated{overflow:hidden}
           <i class="spk" style="left:46%;top:86%;--s:12px;--d:0.5s"></i>
           <i class="spk" style="left:80%;top:80%;--s:18px;--d:2.2s"></i>
           <span class="pxs" id="pxs" aria-hidden="true"></span>
-          <svg class="hat" viewBox="0 0 64 56" shape-rendering="crispEdges" aria-hidden="true">
-        <rect x="8" y="30" width="48" height="12" fill="#fff"/>
-        <rect x="14" y="14" width="36" height="16" fill="#e0413b"/>
-        <rect x="22" y="6" width="26" height="8" fill="#e0413b"/>
-        <rect x="34" y="0" width="14" height="8" fill="#c22f2a"/>
-        <rect x="44" y="0" width="12" height="12" fill="#fff"/>
-        <rect x="14" y="14" width="8" height="16" fill="#c22f2a"/>
-      </svg>
+          <svg class="hat" viewBox="0 0 18 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="1" height="1" fill="#3d0e0c"/><rect x="14" y="0" width="4" height="1" fill="#ffffff"/><rect x="13" y="1" width="1" height="1" fill="#3d0e0c"/><rect x="14" y="1" width="3" height="1" fill="#ffffff"/><rect x="17" y="1" width="1" height="1" fill="#c9daf2"/><rect x="12" y="2" width="2" height="1" fill="#3d0e0c"/><rect x="14" y="2" width="3" height="1" fill="#ffffff"/><rect x="17" y="2" width="1" height="1" fill="#c9daf2"/><rect x="10" y="3" width="2" height="1" fill="#3d0e0c"/><rect x="12" y="3" width="2" height="1" fill="#e0413b"/><rect x="14" y="3" width="4" height="1" fill="#c9daf2"/><rect x="8" y="4" width="2" height="1" fill="#3d0e0c"/><rect x="10" y="4" width="6" height="1" fill="#e0413b"/><rect x="16" y="4" width="2" height="1" fill="#3d0e0c"/><rect x="6" y="5" width="2" height="1" fill="#3d0e0c"/><rect x="8" y="5" width="5" height="1" fill="#e0413b"/><rect x="13" y="5" width="3" height="1" fill="#b22d28"/><rect x="16" y="5" width="1" height="1" fill="#3d0e0c"/><rect x="5" y="6" width="1" height="1" fill="#3d0e0c"/><rect x="6" y="6" width="8" height="1" fill="#e0413b"/><rect x="14" y="6" width="2" height="1" fill="#3d0e0c"/><rect x="4" y="7" width="1" height="1" fill="#3d0e0c"/><rect x="5" y="7" width="2" height="1" fill="#ff6a5e"/><rect x="7" y="7" width="4" height="1" fill="#e0413b"/><rect x="11" y="7" width="3" height="1" fill="#b22d28"/><rect x="14" y="7" width="1" height="1" fill="#3d0e0c"/><rect x="3" y="8" width="1" height="1" fill="#3d0e0c"/><rect x="4" y="8" width="1" height="1" fill="#e0413b"/><rect x="5" y="8" width="2" height="1" fill="#ff6a5e"/><rect x="7" y="8" width="4" height="1" fill="#e0413b"/><rect x="11" y="8" width="3" height="1" fill="#b22d28"/><rect x="14" y="8" width="1" height="1" fill="#3d0e0c"/><rect x="2" y="9" width="1" height="1" fill="#3d0e0c"/><rect x="3" y="9" width="2" height="1" fill="#ff6a5e"/><rect x="5" y="9" width="6" height="1" fill="#e0413b"/><rect x="11" y="9" width="3" height="1" fill="#b22d28"/><rect x="14" y="9" width="1" height="1" fill="#e0413b"/><rect x="15" y="9" width="1" height="1" fill="#3d0e0c"/><rect x="1" y="10" width="2" height="1" fill="#3d0e0c"/><rect x="3" y="10" width="2" height="1" fill="#ff6a5e"/><rect x="5" y="10" width="6" height="1" fill="#e0413b"/><rect x="11" y="10" width="3" height="1" fill="#b22d28"/><rect x="14" y="10" width="1" height="1" fill="#e0413b"/><rect x="15" y="10" width="2" height="1" fill="#3d0e0c"/><rect x="0" y="11" width="1" height="1" fill="#3d0e0c"/><rect x="1" y="11" width="16" height="1" fill="#ffffff"/><rect x="17" y="11" width="1" height="1" fill="#3d0e0c"/><rect x="0" y="12" width="18" height="1" fill="#ffffff"/><rect x="0" y="13" width="18" height="1" fill="#ffffff"/><rect x="0" y="14" width="1" height="1" fill="#3d0e0c"/><rect x="1" y="14" width="16" height="1" fill="#c9daf2"/><rect x="17" y="14" width="1" height="1" fill="#3d0e0c"/><rect x="1" y="15" width="16" height="1" fill="#3d0e0c"/></svg>
         </div>
       </div>
     </div>
@@ -340,33 +426,15 @@ body.gated{overflow:hidden}
     <div class="cards">
       <a class="big snowcap" href="#ranks">
         <div><h2>Ranks</h2><p>Click to view <i>&rarr;</i></p></div>
-        <svg class="art" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="2" y="9" width="12" height="4" fill="#ffcf5a"/><rect x="2" y="5" width="2" height="4" fill="#ffcf5a"/><rect x="7" y="3" width="2" height="6" fill="#ffcf5a"/><rect x="12" y="5" width="2" height="4" fill="#ffcf5a"/>
-          <rect x="3" y="9" width="10" height="1" fill="#ffe9a8"/><rect x="2" y="12" width="12" height="1" fill="#c99a1f"/>
-          <rect x="4" y="10" width="2" height="2" fill="#e0413b"/><rect x="7" y="10" width="2" height="2" fill="#2fa65a"/><rect x="10" y="10" width="2" height="2" fill="#4aa3ff"/>
-          <rect x="7" y="2" width="2" height="1" fill="#fff"/>
-        </svg>
+        <svg class="art" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="0" width="2" height="1" fill="#4a2c06"/><rect x="2" y="1" width="2" height="1" fill="#4a2c06"/><rect x="6" y="1" width="1" height="1" fill="#4a2c06"/><rect x="7" y="1" width="2" height="1" fill="#fff"/><rect x="9" y="1" width="1" height="1" fill="#4a2c06"/><rect x="12" y="1" width="2" height="1" fill="#4a2c06"/><rect x="1" y="2" width="1" height="1" fill="#4a2c06"/><rect x="2" y="2" width="2" height="1" fill="#fff"/><rect x="4" y="2" width="1" height="1" fill="#4a2c06"/><rect x="6" y="2" width="1" height="1" fill="#4a2c06"/><rect x="7" y="2" width="2" height="1" fill="#fff"/><rect x="9" y="2" width="1" height="1" fill="#4a2c06"/><rect x="11" y="2" width="1" height="1" fill="#4a2c06"/><rect x="12" y="2" width="2" height="1" fill="#fff"/><rect x="14" y="2" width="1" height="1" fill="#4a2c06"/><rect x="1" y="3" width="1" height="1" fill="#4a2c06"/><rect x="2" y="3" width="2" height="1" fill="#fff"/><rect x="4" y="3" width="1" height="1" fill="#4a2c06"/><rect x="6" y="3" width="1" height="1" fill="#4a2c06"/><rect x="7" y="3" width="2" height="1" fill="#ffcf5a"/><rect x="9" y="3" width="1" height="1" fill="#4a2c06"/><rect x="11" y="3" width="1" height="1" fill="#4a2c06"/><rect x="12" y="3" width="2" height="1" fill="#fff"/><rect x="14" y="3" width="1" height="1" fill="#4a2c06"/><rect x="1" y="4" width="1" height="1" fill="#4a2c06"/><rect x="2" y="4" width="1" height="1" fill="#fff0b8"/><rect x="3" y="4" width="1" height="1" fill="#ffcf5a"/><rect x="4" y="4" width="1" height="1" fill="#4a2c06"/><rect x="6" y="4" width="1" height="1" fill="#4a2c06"/><rect x="7" y="4" width="1" height="1" fill="#fff0b8"/><rect x="8" y="4" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="4" width="1" height="1" fill="#4a2c06"/><rect x="11" y="4" width="1" height="1" fill="#4a2c06"/><rect x="12" y="4" width="1" height="1" fill="#fff0b8"/><rect x="13" y="4" width="1" height="1" fill="#ffcf5a"/><rect x="14" y="4" width="1" height="1" fill="#4a2c06"/><rect x="1" y="5" width="1" height="1" fill="#4a2c06"/><rect x="2" y="5" width="1" height="1" fill="#fff0b8"/><rect x="3" y="5" width="1" height="1" fill="#ffcf5a"/><rect x="4" y="5" width="3" height="1" fill="#4a2c06"/><rect x="7" y="5" width="1" height="1" fill="#fff0b8"/><rect x="8" y="5" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="5" width="3" height="1" fill="#4a2c06"/><rect x="12" y="5" width="1" height="1" fill="#fff0b8"/><rect x="13" y="5" width="1" height="1" fill="#ffcf5a"/><rect x="14" y="5" width="1" height="1" fill="#4a2c06"/><rect x="1" y="6" width="1" height="1" fill="#4a2c06"/><rect x="2" y="6" width="1" height="1" fill="#fff0b8"/><rect x="3" y="6" width="4" height="1" fill="#ffcf5a"/><rect x="7" y="6" width="1" height="1" fill="#fff0b8"/><rect x="8" y="6" width="4" height="1" fill="#ffcf5a"/><rect x="12" y="6" width="1" height="1" fill="#fff0b8"/><rect x="13" y="6" width="1" height="1" fill="#ffcf5a"/><rect x="14" y="6" width="1" height="1" fill="#4a2c06"/><rect x="1" y="7" width="1" height="1" fill="#4a2c06"/><rect x="2" y="7" width="1" height="1" fill="#fff0b8"/><rect x="3" y="7" width="4" height="1" fill="#ffcf5a"/><rect x="7" y="7" width="1" height="1" fill="#fff0b8"/><rect x="8" y="7" width="4" height="1" fill="#ffcf5a"/><rect x="12" y="7" width="1" height="1" fill="#fff0b8"/><rect x="13" y="7" width="1" height="1" fill="#ffcf5a"/><rect x="14" y="7" width="1" height="1" fill="#4a2c06"/><rect x="1" y="8" width="1" height="1" fill="#4a2c06"/><rect x="2" y="8" width="12" height="1" fill="#fff0b8"/><rect x="14" y="8" width="1" height="1" fill="#4a2c06"/><rect x="1" y="9" width="1" height="1" fill="#4a2c06"/><rect x="2" y="9" width="2" height="1" fill="#ffcf5a"/><rect x="4" y="9" width="2" height="1" fill="#e0413b"/><rect x="6" y="9" width="1" height="1" fill="#ffcf5a"/><rect x="7" y="9" width="2" height="1" fill="#4aa3ff"/><rect x="9" y="9" width="1" height="1" fill="#ffcf5a"/><rect x="10" y="9" width="2" height="1" fill="#e0413b"/><rect x="12" y="9" width="1" height="1" fill="#ffcf5a"/><rect x="13" y="9" width="1" height="1" fill="#c99a1f"/><rect x="14" y="9" width="1" height="1" fill="#4a2c06"/><rect x="1" y="10" width="1" height="1" fill="#4a2c06"/><rect x="2" y="10" width="2" height="1" fill="#ffcf5a"/><rect x="4" y="10" width="2" height="1" fill="#e0413b"/><rect x="6" y="10" width="1" height="1" fill="#ffcf5a"/><rect x="7" y="10" width="2" height="1" fill="#4aa3ff"/><rect x="9" y="10" width="1" height="1" fill="#ffcf5a"/><rect x="10" y="10" width="2" height="1" fill="#e0413b"/><rect x="12" y="10" width="1" height="1" fill="#ffcf5a"/><rect x="13" y="10" width="1" height="1" fill="#c99a1f"/><rect x="14" y="10" width="1" height="1" fill="#4a2c06"/><rect x="1" y="11" width="1" height="1" fill="#4a2c06"/><rect x="2" y="11" width="12" height="1" fill="#c99a1f"/><rect x="14" y="11" width="1" height="1" fill="#4a2c06"/><rect x="1" y="12" width="1" height="1" fill="#4a2c06"/><rect x="2" y="12" width="12" height="1" fill="#c99a1f"/><rect x="14" y="12" width="1" height="1" fill="#4a2c06"/><rect x="2" y="13" width="12" height="1" fill="#4a2c06"/></svg>
       </a>
       <a class="big snowcap" href="#crates">
         <div><h2>Crate Keys</h2><p>Click to view <i>&rarr;</i></p></div>
-        <svg class="art" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="2" y="6" width="12" height="8" fill="#e0413b"/><rect x="2" y="4" width="12" height="3" fill="#c22f2a"/>
-          <rect x="7" y="4" width="2" height="10" fill="#ffcf5a"/><rect x="2" y="9" width="12" height="2" fill="#ffcf5a"/>
-          <rect x="4" y="2" width="3" height="2" fill="#ffcf5a"/><rect x="9" y="2" width="3" height="2" fill="#ffcf5a"/><rect x="3" y="1" width="2" height="1" fill="#ffcf5a"/><rect x="11" y="1" width="2" height="1" fill="#ffcf5a"/>
-          <rect x="2" y="13" width="12" height="1" fill="#8f1f1c"/>
-        </svg>
+        <svg class="art" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="4" height="1" fill="#3f0d0b"/><rect x="9" y="1" width="4" height="1" fill="#3f0d0b"/><rect x="2" y="2" width="1" height="1" fill="#3f0d0b"/><rect x="3" y="2" width="4" height="1" fill="#fff0b8"/><rect x="7" y="2" width="2" height="1" fill="#3f0d0b"/><rect x="9" y="2" width="4" height="1" fill="#fff0b8"/><rect x="13" y="2" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="3" width="1" height="1" fill="#3f0d0b"/><rect x="3" y="3" width="1" height="1" fill="#ffcf5a"/><rect x="4" y="3" width="2" height="1" fill="#3f0d0b"/><rect x="6" y="3" width="1" height="1" fill="#ffcf5a"/><rect x="7" y="3" width="2" height="1" fill="#c99a1f"/><rect x="9" y="3" width="1" height="1" fill="#ffcf5a"/><rect x="10" y="3" width="2" height="1" fill="#3f0d0b"/><rect x="12" y="3" width="1" height="1" fill="#ffcf5a"/><rect x="13" y="3" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="4" width="2" height="1" fill="#3f0d0b"/><rect x="3" y="4" width="4" height="1" fill="#ffcf5a"/><rect x="7" y="4" width="2" height="1" fill="#c99a1f"/><rect x="9" y="4" width="4" height="1" fill="#ffcf5a"/><rect x="13" y="4" width="2" height="1" fill="#3f0d0b"/><rect x="0" y="5" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="5" width="6" height="1" fill="#ff7f76"/><rect x="7" y="5" width="2" height="1" fill="#c99a1f"/><rect x="9" y="5" width="6" height="1" fill="#ff7f76"/><rect x="15" y="5" width="1" height="1" fill="#3f0d0b"/><rect x="0" y="6" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="6" width="6" height="1" fill="#e0413b"/><rect x="7" y="6" width="1" height="1" fill="#fff0b8"/><rect x="8" y="6" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="6" width="3" height="1" fill="#e0413b"/><rect x="12" y="6" width="3" height="1" fill="#a82723"/><rect x="15" y="6" width="1" height="1" fill="#3f0d0b"/><rect x="0" y="7" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="7" width="6" height="1" fill="#e0413b"/><rect x="7" y="7" width="1" height="1" fill="#fff0b8"/><rect x="8" y="7" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="7" width="3" height="1" fill="#e0413b"/><rect x="12" y="7" width="3" height="1" fill="#a82723"/><rect x="15" y="7" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="8" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="8" width="5" height="1" fill="#e0413b"/><rect x="7" y="8" width="1" height="1" fill="#fff0b8"/><rect x="8" y="8" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="8" width="2" height="1" fill="#e0413b"/><rect x="11" y="8" width="3" height="1" fill="#a82723"/><rect x="14" y="8" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="9" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="9" width="5" height="1" fill="#e0413b"/><rect x="7" y="9" width="1" height="1" fill="#fff0b8"/><rect x="8" y="9" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="9" width="2" height="1" fill="#e0413b"/><rect x="11" y="9" width="3" height="1" fill="#a82723"/><rect x="14" y="9" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="10" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="10" width="5" height="1" fill="#e0413b"/><rect x="7" y="10" width="1" height="1" fill="#fff0b8"/><rect x="8" y="10" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="10" width="2" height="1" fill="#e0413b"/><rect x="11" y="10" width="3" height="1" fill="#a82723"/><rect x="14" y="10" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="11" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="11" width="5" height="1" fill="#e0413b"/><rect x="7" y="11" width="1" height="1" fill="#fff0b8"/><rect x="8" y="11" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="11" width="2" height="1" fill="#e0413b"/><rect x="11" y="11" width="3" height="1" fill="#a82723"/><rect x="14" y="11" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="12" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="12" width="5" height="1" fill="#e0413b"/><rect x="7" y="12" width="1" height="1" fill="#fff0b8"/><rect x="8" y="12" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="12" width="2" height="1" fill="#e0413b"/><rect x="11" y="12" width="3" height="1" fill="#a82723"/><rect x="14" y="12" width="1" height="1" fill="#3f0d0b"/><rect x="1" y="13" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="13" width="5" height="1" fill="#a82723"/><rect x="7" y="13" width="1" height="1" fill="#fff0b8"/><rect x="8" y="13" width="1" height="1" fill="#ffcf5a"/><rect x="9" y="13" width="5" height="1" fill="#a82723"/><rect x="14" y="13" width="1" height="1" fill="#3f0d0b"/><rect x="2" y="14" width="12" height="1" fill="#3f0d0b"/></svg>
       </a>
       <a class="big wide snowcap" href="#shards">
         <div><h2>Shards<span class="tag">Christmas packs</span></h2><p>Click to view <i>&rarr;</i></p></div>
-        <svg class="art" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="5" y="2" width="6" height="1" fill="#bff6ff"/><rect x="3" y="3" width="10" height="1" fill="#7fe7f7"/>
-          <rect x="2" y="4" width="12" height="3" fill="#33d6e6"/><rect x="3" y="7" width="10" height="1" fill="#22b8cf"/>
-          <rect x="4" y="8" width="8" height="1" fill="#1b96ab"/><rect x="5" y="9" width="6" height="1" fill="#1b96ab"/>
-          <rect x="6" y="10" width="4" height="1" fill="#157587"/><rect x="7" y="11" width="2" height="1" fill="#157587"/>
-          <rect x="4" y="3" width="2" height="2" fill="#fff" opacity=".8"/>
-          <g fill="#fff"><rect class="spark" x="13" y="1" width="1" height="3"/><rect class="spark" x="12" y="2" width="3" height="1"/></g>
-          <g fill="#ffcf5a"><rect class="spark" style="--d:.8s" x="1" y="9" width="1" height="3"/><rect class="spark" style="--d:.8s" x="0" y="10" width="3" height="1"/></g>
-        </svg>
+        <img class="art" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAACCCAYAAACKAxD9AAACTklEQVR42u3doUuccRzHcZ+xajEseONAEM3aZEEYC8IE2VCz/gPTZDIurcgl4ybaXBG0WsYQVmYSlMFAsKwsLCxqlwsfud8999zxekX5cjx6b34PfHnOq8aIba0c34/C79E5Wase/+yZtxchIASEgBAQAkJACAiBp3juT5BvDPd2XzX691j/cOREwK0BISAEhIAQEAJCQAjUY6Q3i+nG8M3iUviK/4peXzX/N5q7PGw7EXBrQAgIASEgBISAEBACzTKUm8XSzxiefRsL58ajueWt22gu3Rie/7h2IuDWgBAQAkJACAgBISAEmqVRm8V0Y7jxbjDPGL6cyOa2319Fc+3WfycCbg0IASEgBISAEBACQmA41bJZLP+p5LLSjWEdzw52c/HzPJr7erFTORFwa0AICAEhIASEgBAQArXoabPY9I1h+n8Mv3z8Hs21W1NFr6+OjaETASEgBISAEBACQkAICIG+6LpZTDeG6abt5lfZZ/3ebk5Gc6ed9JtPrope392f39FcHRtDJwJCQAgIASEgBISAEBACfdF1s5huxlLpBnJmejaa2/t8XfT1Uk16xtCJgBAQAkJACAgBISAEhMBA9fRp6HQDmc7d3mVzpT+VPIzPGDoREAJCQAgIASEgBISAEBioWr7BpfUi2wSmG750s3hwvB/NjfLG0ImAEBACQkAICAEhIASEQF/0tFFbXfh0X/JiFuZeR3Pps42dk7XKW+xEQAgIASEgBISAEBACQqAPatm8pd8Ik7IxdCIgBISAEBACQkAICAEhMGAPtttvkSu5d8sAAAAASUVORK5CYII=" alt="" width="150" height="150">
       </a>
     </div>
   </section>
@@ -560,7 +628,7 @@ SHARD_PACKS.forEach(p => {
   const el = document.createElement("article");
   el.className = "crate snowcap"; el.style.setProperty("--c", p.color);
   const label = p.name + " (" + p.shards.toLocaleString("en-US") + " shards)";
-  el.innerHTML = '<div class="top">' + cubeSVG().replace('class="cube"', 'class="cube gem"') + '<h3></h3></div><div class="body">' +
+  el.innerHTML = '<div class="top">' + "<img class=\"cube gem\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAACCCAYAAACKAxD9AAACTklEQVR42u3doUuccRzHcZ+xajEseONAEM3aZEEYC8IE2VCz/gPTZDIurcgl4ybaXBG0WsYQVmYSlMFAsKwsLCxqlwsfud8999zxekX5cjx6b34PfHnOq8aIba0c34/C79E5Wase/+yZtxchIASEgBAQAkJACAiBp3juT5BvDPd2XzX691j/cOREwK0BISAEhIAQEAJCQAjUY6Q3i+nG8M3iUviK/4peXzX/N5q7PGw7EXBrQAgIASEgBISAEBACzTKUm8XSzxiefRsL58ajueWt22gu3Rie/7h2IuDWgBAQAkJACAgBISAEmqVRm8V0Y7jxbjDPGL6cyOa2319Fc+3WfycCbg0IASEgBISAEBACQmA41bJZLP+p5LLSjWEdzw52c/HzPJr7erFTORFwa0AICAEhIASEgBAQArXoabPY9I1h+n8Mv3z8Hs21W1NFr6+OjaETASEgBISAEBACQkAICIG+6LpZTDeG6abt5lfZZ/3ebk5Gc6ed9JtPrope392f39FcHRtDJwJCQAgIASEgBISAEBACfdF1s5huxlLpBnJmejaa2/t8XfT1Uk16xtCJgBAQAkJACAgBISAEhMBA9fRp6HQDmc7d3mVzpT+VPIzPGDoREAJCQAgIASEgBISAEBioWr7BpfUi2wSmG750s3hwvB/NjfLG0ImAEBACQkAICAEhIASEQF/0tFFbXfh0X/JiFuZeR3Pps42dk7XKW+xEQAgIASEgBISAEBACQqAPatm8pd8Ik7IxdCIgBISAEBACQkAICAEhMGAPtttvkSu5d8sAAAAASUVORK5CYII=\" alt=\"\">" + '<h3></h3></div><div class="body">' +
     '<div class="price"></div><div class="per"></div><a class="btn">Buy pack</a></div>';
   el.querySelector("h3").textContent = p.name;
   el.querySelector(".price").innerHTML = '€' + p.price.toFixed(2) + ' <small>for ' + p.shards.toLocaleString("en-US") + ' shards</small>';
@@ -670,7 +738,7 @@ document.getElementById("copy").addEventListener("click", async () => {
       return { x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, s: .4 + Math.random() * 1.1, d: Math.random() * 6.28 };
     });
   }
-  size(); addEventListener("resize", size);
+  var lw=innerWidth; size(); addEventListener("resize", function(){ if(innerWidth!==lw){ lw=innerWidth; size(); } else { h=c.height=innerHeight; } });
   (function tick() {
     x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.85)";
     for (var k = 0; k < flakes.length; k++) {

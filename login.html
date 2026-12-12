@@ -154,6 +154,93 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
 .lgn-out[hidden],#lgn-in[hidden]{display:none}
 @media (max-width:520px){.lgn-card{padding:26px 18px 24px}}
 </style>
+<meta name="theme-color" content="#08142b">
+<meta property="og:site_name" content="Terrax SMP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Log in - Terrax SMP">
+<meta property="og:description" content="Log in to Terrax SMP with your Minecraft username.">
+<meta property="og:image" content="https://terraxsmp.online/logo-wordmark.png">
+<meta name="twitter:card" content="summary_large_image">
+<style id="polish">
+/* ===== polish layer: same look, tighter finish + phone fixes ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:92px;background:#08142b;overflow-x:clip}
+body{min-height:100vh;min-height:100svh;overflow-x:clip;-webkit-tap-highlight-color:rgba(255,207,90,.18);
+  /* eased glow: stops follow a smooth curve, and the fade ends in the same colour so Safari shows no grey fringe */
+  background:radial-gradient(1200px 600px at 50% 0%,rgba(23,53,111,1) 0,rgba(23,53,111,.94) 15%,rgba(23,53,111,.78) 30%,rgba(23,53,111,.5) 50%,rgba(23,53,111,.22) 70%,rgba(23,53,111,.06) 85%,rgba(23,53,111,0) 100%),linear-gradient(var(--bg2),var(--bg) 60%)}
+@media (max-width:900px),(hover:none){body{background-attachment:scroll}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+p,li{text-wrap:pretty;overflow-wrap:break-word}
+a,button,.btn{touch-action:manipulation}
+
+/* numbers and code: slashed zeros, steady digits */
+code,.price,.count,.cta .t1{font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"zero" 1,"tnum" 1}
+.lede code,.note code,.about-cols code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+
+/* small text never goes thin */
+.cart span,.cta .t2,.per,.note,.hint,.terms,footer,.lgn-sub{font-weight:500}
+.cta .t2{font-size:.8rem}
+.cart span{font-size:.85rem}
+.note,.terms{font-size:.95rem}
+
+/* tinted shadows instead of grey/black */
+.crate:hover{box-shadow:0 14px 30px rgba(3,10,34,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.big:hover{box-shadow:0 14px 34px rgba(3,10,34,.55),0 0 0 1px var(--gold)}
+.pagehead .lg img,.logo-wrap img.wm,.big svg.art{filter:drop-shadow(0 12px 14px rgba(3,12,40,.6))}
+.crate,.big,.sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+
+/* eased header + nav edge */
+.nav{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(3,10,34,.8)}
+.crate .top{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,var(--card)) 0,color-mix(in srgb,var(--c) 20%,var(--card)) 45%,color-mix(in srgb,var(--c) 15%,var(--card)) 100%)}
+
+/* titles pick up the pixel marker used in the facts list */
+.view h2.title::before{content:"";display:block;width:12px;height:12px;margin-bottom:14px;background:var(--red);box-shadow:5px 5px 0 var(--green)}
+
+/* buttons stay on one line and are easy to tap */
+.btn,button.btn{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.btns .btn,.crate>.body>.btn{display:flex}
+.back{min-height:44px;margin:0 0 6px}
+footer nav a{padding:10px 0}
+input[type=text]:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,207,90,.3)}
+.lgn-field:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+
+/* real bug: the 290px minimum overflowed screens narrower than ~330px */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+/* perk rows: label stays put, value wraps instead of squeezing */
+.perks li{align-items:baseline}
+.perks:not(.rew) li span:first-child{flex:none}
+.perks li span:last-child{flex:1;min-width:0}
+.sheet a,.sheet li,.sheet p{overflow-wrap:anywhere}
+
+/* touch screens: no sticky hover states */
+@media (hover:none){
+  .big:hover,.crate:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .big:hover svg.art,.crate:hover .cube,.cta:hover .circle{transform:none}
+}
+
+@media (max-width:900px){.hero{min-height:0}.hero-grid{gap:14px 10px}}
+@media (max-width:600px){
+  .bar{padding:0 12px;gap:4px}
+  .pill{padding:9px 12px;gap:6px}
+  .lgnbtn{margin-right:2px}
+  .view h2.title{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .big{gap:12px}
+  .big h2{font-size:1.5rem}
+  .big .tag{display:block;margin:4px 0 0}
+  .sheet h2{font-size:1.35rem}
+  footer .in{flex-direction:column;align-items:flex-start}
+  footer nav{flex-wrap:wrap;gap:4px 22px}
+}
+@media (max-width:520px){
+  .cta{gap:10px}
+  .cta .circle{width:42px;height:42px}.cta .circle svg{width:22px;height:22px}
+  .cta .t1{font-size:1rem;gap:6px;flex-wrap:wrap;row-gap:2px}
+  .count{font-size:.7rem;padding:1px 7px}
+  .lgnbtn.on,.lgnbtn{max-width:104px}
+  .big svg.art{width:84px;height:84px}
+  .lede{font-size:.98rem}
+}
+@media (max-width:370px){.pill svg{display:none}.pill{padding:9px 10px}.hero{padding-left:14px;padding-right:14px}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -220,7 +307,7 @@ footer nav{display:flex;gap:22px}footer nav a{color:var(--muted);text-decoration
       return { x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, s: .4 + Math.random() * 1.1, d: Math.random() * 6.28 };
     });
   }
-  size(); addEventListener("resize", size);
+  var lw=innerWidth; size(); addEventListener("resize", function(){ if(innerWidth!==lw){ lw=innerWidth; size(); } else { h=c.height=innerHeight; } });
   (function tick() {
     x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.85)";
     for (var k = 0; k < flakes.length; k++) {
